@@ -289,52 +289,109 @@
   }
   window.addEventListener("resize", headHeight);
 
-  /* ---------- home ---------- */
+  /* ---------- home visuals ---------- */
+  var DOM_COLOR = { ped: "#7fe0c3", des: "#4bb79a", the: "#e3c98a", lin: "#f0dfae" };
+
+  function donutChart() {
+    var R = 54, C = 2 * Math.PI * R, acc = 0;
+    var segs = DOMAINS.map(function (d, i) {
+      var len = C * d.w / 100;
+      var off = -acc; acc += len;
+      return '<circle class="seg" cx="70" cy="70" r="' + R + '" fill="none" stroke="' + DOM_COLOR[d.id] +
+        '" stroke-width="15" stroke-dasharray="' + (len - 3).toFixed(1) + ' 999" stroke-dashoffset="' + off.toFixed(1) +
+        '" transform="rotate(-90 70 70)" style="--len:' + (len - 3).toFixed(1) + ';--d:' + (0.1 + i * 0.13).toFixed(2) + 's"></circle>';
+    }).join("");
+    return '<div class="donut"><svg viewBox="0 0 140 140" aria-hidden="true">' +
+      '<circle cx="70" cy="70" r="' + R + '" fill="none" stroke="rgba(255,255,255,.13)" stroke-width="15"/>' + segs + '</svg>' +
+      '<div class="donut-mid"><b>88</b><span>' + L("questions", "سؤالًا") + '</span></div></div>';
+  }
+
+  function domOf(code) {
+    var n = parseFloat(code.split(".")[2] || "1");
+    if (n <= 4) return "ped";
+    if (n <= 7) return "des";
+    if (n <= 9) return "the";
+    return "lin";
+  }
+
+  function stdRing(pc) {
+    var r = 13, c = 2 * Math.PI * r;
+    if (pc == null) return '<span class="ring empty" aria-hidden="true"></span>';
+    var off = c * (1 - pc / 100);
+    return '<span class="ring" aria-hidden="true"><svg viewBox="0 0 32 32">' +
+      '<circle cx="16" cy="16" r="' + r + '" fill="none" stroke="var(--line-2)" stroke-width="3"/>' +
+      '<circle cx="16" cy="16" r="' + r + '" fill="none" stroke="' + (pc >= 75 ? "var(--accent)" : pc >= 50 ? "var(--gold)" : "var(--bad)") +
+      '" stroke-width="3" stroke-linecap="round" stroke-dasharray="' + c.toFixed(1) + '" stroke-dashoffset="' + off.toFixed(1) +
+      '" transform="rotate(-90 16 16)"/></svg><i>' + pc + '</i></span>';
+  }
+
   function viewHome() {
     var p = loadP();
     var totalQ = QB.length;
-    var domHtml = DOMAINS.map(function (d) {
-      return '<div class="domain-row">' +
-        '<div class="domain-name"><b>' + esc(L(d.en, d.ar)) + '</b><small>' +
-        d.codes.map(function (c) { return c; }).join(" · ") + '</small></div>' +
-        '<div class="bar"><i data-w="' + d.w + '"></i></div>' +
-        '<div class="domain-pct">' + d.w + '%</div></div>';
+
+    var legend = DOMAINS.map(function (d) {
+      return '<div class="leg-row"><span class="dot" style="background:' + DOM_COLOR[d.id] + '"></span>' +
+        '<span class="leg-name">' + esc(L(d.en, d.ar)) + '</span>' +
+        '<span class="leg-pct">' + d.w + '%</span></div>';
     }).join("");
 
-    var stdHtml = STD.map(function (s) {
+    var stdHtml = STD.map(function (s, i) {
       var n = questionsFor(s.code).length;
-      return '<button class="std" data-std="' + s.code + '" type="button">' +
+      var pr = p.practice[s.code] || { seen: [], correct: 0 };
+      var seen = pr.seen ? pr.seen.length : 0;
+      var pc = seen ? pct(pr.correct || 0, seen) : null;
+      var read = (p.guides || {})[s.code];
+      return '<button class="std" data-std="' + s.code + '" type="button" style="--dom:' + DOM_COLOR[domOf(s.code)] + '">' +
         '<span class="std-top"><span class="std-code">' + s.code + '</span>' +
         '<span class="std-count">' + n + " " + t("qs") + '</span></span>' +
         '<h4>' + esc(L(s.en, s.ar)) + '</h4>' +
-        '<small>' + s.w + '% ' + L("of the paper", "من الورقة") + '</small></button>';
+        '<span class="std-foot"><small>' + s.w + '% ' + L("of the paper", "من الورقة") + '</small>' +
+        (read ? '<span class="std-read">✓ ' + L("guide read", "دليل مقروء") + '</span>' : '') +
+        stdRing(pc) + '</span></button>';
     }).join("");
 
-    var lastAttempt = p.attempts.length ? p.attempts[p.attempts.length - 1] : null;
-    var lastLine = lastAttempt
-      ? '<p class="hint">' + L("Last attempt", "آخر محاولة") + ": " + t(lastAttempt.type === "mock" ? "mockShort" : lastAttempt.type === "diag" ? "diagShort" : "practiceShort") +
-        " · " + lastAttempt.correct + "/" + lastAttempt.total + "</p>"
-      : "";
+    var steps = [
+      { n: "01", t: L("Diagnose", "شخّص"), d: L("40 questions, no feedback until the end, broken down per standard.", "٤٠ سؤالًا بلا تغذية راجعة حتى النهاية، بتحليل لكل معيار."), h: "#/diagnostic" },
+      { n: "02", t: L("Learn", "تعلّم"), d: L("The guide for your weakest standard: concepts, examples, traps.", "دليل أضعف معيار لديك: المفاهيم والأمثلة والمصائد."), h: "#/learn" },
+      { n: "03", t: L("Drill", "تدرّب"), d: L("Questions on that standard with an explanation for every answer.", "أسئلة على المعيار مع شرح لكل إجابة."), h: "#/practice" },
+      { n: "04", t: L("Rehearse", "حاكِ"), d: L("88 questions, 120 minutes, then read every explanation.", "٨٨ سؤالًا في ١٢٠ دقيقة، ثم اقرأ كل شرح."), h: "#/mock" }
+    ];
+    var stepsHtml = steps.map(function (st) {
+      return '<a class="step" href="' + st.h + '"><span class="step-n">' + st.n + '</span>' +
+        '<b>' + st.t + '</b><span>' + st.d + '</span></a>';
+    }).join("");
 
-    return '<div class="view">' +
-      '<section class="hero">' +
-      '<p class="eyebrow">' + t("heroEyebrow") + '</p>' +
+    return '<div class="view view-home">' +
+      '<section class="hero-panel">' +
+      '<div class="hp-grain"></div><div class="hp-glow g1"></div><div class="hp-glow g2"></div>' +
+      '<div class="hp-inner">' +
+      '<div class="hp-copy">' +
+      '<p class="eyebrow light">' + t("heroEyebrow") + '</p>' +
       '<h1>' + t("heroTitle") + '</h1>' +
-      '<p class="lede">' + t("heroLede") + '</p>' +
-      '<div class="hero-facts">' +
-      '<div class="fact"><b>88</b><span>' + t("factQ") + '</span></div>' +
-      '<div class="fact"><b>120</b><span>' + t("factMin") + '</span></div>' +
-      '<div class="fact"><b>50%</b><span>' + t("factPass") + '</span></div>' +
-      '<div class="fact"><b>11</b><span>' + t("factStd") + '</span></div>' +
-      '</div>' +
+      '<p class="lede light">' + t("heroLede") + '</p>' +
       '<div class="hero-actions">' +
-      '<a class="btn" href="#/mock">' + t("ctaMock") + '</a>' +
-      '<a class="btn ghost" href="#/diagnostic">' + t("ctaDiag") + '</a>' +
-      '<a class="btn quiet" href="#/practice">' + t("ctaPractice") + '</a>' +
+      '<a class="btn light" href="#/mock">' + t("ctaMock") + '</a>' +
+      '<a class="btn outline-light" href="#/learn">' + L("Study the standards", "المعايير مشروحة") + '</a>' +
+      '<a class="btn text-light" href="#/diagnostic">' + t("ctaDiag") + ' →</a>' +
+      '</div>' +
+      '<div class="hp-facts">' +
+      '<div><b data-count="88">88</b><span>' + t("factQ") + '</span></div>' +
+      '<div><b data-count="120">120</b><span>' + t("factMin") + '</span></div>' +
+      '<div><b>50%</b><span>' + t("factPass") + '</span></div>' +
+      '<div><b data-count="11">11</b><span>' + t("factStd") + '</span></div>' +
+      '</div></div>' +
+      '<div class="hp-visual"><div class="hp-visual-label">' + L("The paper, by domain", "الورقة حسب المجالات") + '</div>' +
+      donutChart() + '<div class="legend-dark">' + legend + '</div></div>' +
       '</div></section>' +
 
-      '<section class="section">' +
-      '<div class="section-head"><div><p class="eyebrow">' + t("modesEyebrow") + '</p><h2>' + t("modesTitle") + '</h2></div>' + lastLine + '</div>' +
+      '<section class="section rv"><div class="section-head"><div><p class="eyebrow">' + L("The route", "المسار") + '</p>' +
+      '<h2>' + L("Four moves, in this order", "أربع خطوات بهذا الترتيب") + '</h2></div>' +
+      '<p>' + L("Diagnose first, then study what is weak, then drill, then rehearse the whole paper.", "شخّص أولًا، ثم ذاكر ما هو ضعيف، ثم تدرّب، ثم حاكِ الورقة كاملة.") + '</p></div>' +
+      '<div class="steps">' + stepsHtml + '</div></section>' +
+
+      '<section class="section rv"><div class="section-head"><div><p class="eyebrow">' + t("modesEyebrow") + '</p><h2>' + t("modesTitle") + '</h2></div>' +
+      (p.attempts.length ? '<p class="hint">' + L("Last attempt", "آخر محاولة") + ": " + p.attempts[p.attempts.length - 1].correct + "/" + p.attempts[p.attempts.length - 1].total + '</p>' : "") +
+      '</div>' +
       '<div class="modes">' +
       '<a class="mode lead-mode" href="#/learn"><span class="mode-tag">' + L("Study", "الشرح") + '</span><h3>' + L("Learn the eleven standards", "تعلّم المعايير الأحد عشر") + '</h3><p>' + L("A full teaching guide for each standard: the concepts, worked examples, the traps the exam sets, and a term list. Read the guide, then drill it the same day.", "دليل تعليمي كامل لكل معيار: المفاهيم، أمثلة محلولة، المصائد التي يضعها الاختبار، وقائمة مصطلحات. اقرأ ثم تدرّب في اليوم نفسه.") + '</p>' +
       '<div class="mode-meta"><span>11 ' + L("guides", "دليلًا") + '</span><span>' + L("Exam-focused", "موجّه للاختبار") + '</span></div></a>' +
@@ -346,19 +403,23 @@
       '<div class="mode-meta"><span>88 ' + t("factQ") + '</span><span>' + t("modeTime120") + '</span></div></a>' +
       '</div></section>' +
 
-      '<section class="section">' +
-      '<div class="section-head"><div><p class="eyebrow">' + t("examEyebrow") + '</p><h2>' + t("domTitle") + '</h2></div><p>' + t("domSub") + '</p></div>' +
-      '<div class="domains">' + domHtml + '</div></section>' +
+      '<section class="section rv"><div class="section-head"><div><p class="eyebrow">' + t("examEyebrow") + '</p><h2>' + t("domTitle") + '</h2></div><p>' + t("domSub") + '</p></div>' +
+      '<div class="stackbar">' + DOMAINS.map(function (d) {
+        return '<i style="width:' + d.w + '%;background:' + DOM_COLOR[d.id] + '" title="' + esc(L(d.en, d.ar)) + ' ' + d.w + '%"></i>';
+      }).join("") + '</div>' +
+      '<div class="domains">' + DOMAINS.map(function (d) {
+        return '<div class="domain-row"><div class="domain-name"><b>' + esc(L(d.en, d.ar)) + '</b><small>' + d.codes.join(" · ") + '</small></div>' +
+          '<div class="bar"><i data-w="' + d.w + '" style="background:linear-gradient(90deg,' + DOM_COLOR[d.id] + ',rgba(255,255,255,.55))"></i></div>' +
+          '<div class="domain-pct">' + d.w + '%</div></div>';
+      }).join("") + '</div></section>' +
 
-      '<section class="section">' +
-      '<div class="section-head"><div><h2>' + t("stdTitle") + '</h2></div><p>' + t("stdSub") + '</p></div>' +
+      '<section class="section rv"><div class="section-head"><div><h2>' + t("stdTitle") + '</h2></div><p>' + t("stdSub") + '</p></div>' +
       '<div class="stds">' + stdHtml + '</div></section>' +
 
-      '<p class="hint" style="margin-top:26px">' + L(totalQ + " questions in the bank.", totalQ + " سؤالًا في البنك.") + '</p>' +
+      '<p class="hint" style="margin-top:26px">' + L(totalQ + " questions in the bank · all written for this site.", totalQ + " سؤالًا في البنك، مكتوبة خصيصًا لهذا الموقع.") + '</p>' +
       '</div>';
   }
 
-  /* ---------- practice picker ---------- */
   function viewPractice() {
     var p = loadP();
     var cards = STD.map(function (s) {
@@ -932,14 +993,20 @@
         return '<div class="term"><b>' + esc(x.t) + '</b><span>' + esc(x.d) + '</span></div>';
       }).join("") + '</div></section>' : "";
 
+    var words = (g.lead + " " + g.sections.map(function (x) {
+      return (x.body || []).join(" ") + " " + (x.list || []).join(" ");
+    }).join(" ")).split(/\s+/).length;
+    var mins = Math.max(3, Math.round(words / 190));
+
     return '<div class="g-progress"><i id="gBar"></i></div>' +
       '<div class="view guide">' +
+      '<div class="g-hero"><span class="g-hero-code">' + code + '</span>' +
       '<p class="eyebrow"><a href="#/learn">' + t("navLearn") + '</a> · ' + code + ' · ' + s.w + '% ' + L("of the paper", "من الورقة") + '</p>' +
       '<h1 class="g-title">' + esc(L(s.en, s.ar)) + '</h1>' +
       '<p class="lede">' + esc(isAr() && g.arLead ? g.arLead : g.lead) + '</p>' +
-      '<div class="g-meta"><span>' + g.sections.length + " " + L("sections", "أقسام") + '</span><span>' + n + " " + t("qs") + '</span>' +
+      '<div class="g-meta"><span>' + g.sections.length + " " + L("sections", "أقسام") + '</span><span>' + mins + " " + L("min read", "دقيقة قراءة") + '</span><span>' + n + " " + t("qs") + '</span>' +
       '<span>' + (isRead ? "✓ " + L("read", "تمت القراءة") : L("not marked as read", "لم تُعلَّم كمقروءة")) + '</span>' +
-      '<button class="btn quiet sm" type="button" id="printGuide">' + L("Print", "طباعة") + '</button></div>' +
+      '<button class="btn quiet sm" type="button" id="printGuide">' + L("Print", "طباعة") + '</button></div></div>' +
       '<div class="g-layout"><aside class="g-toc"><b>' + L("Contents", "المحتويات") + '</b>' + toc +
       '<a href="#/practice/' + code + '" class="g-toc-cta">' + t("startPractice") + '</a></aside>' +
       '<article class="g-body">' + secs + traps + terms +
@@ -1023,12 +1090,40 @@
     else if (r.name === "plan") { app.innerHTML = viewPlan(); }
     else { app.innerHTML = viewHome(); }
 
-    // entrance animation for bars
+    // entrance animation for bars, reveal, counters
     requestAnimationFrame(function () {
       $$("#app .bar i[data-w]").forEach(function (el) { el.style.width = el.getAttribute("data-w") + "%"; });
+      revealOn();
+      countUp();
     });
     headHeight();
     bindView();
+  }
+
+  function revealOn() {
+    var els = $$("#app .rv, #app .section");
+    if (!("IntersectionObserver" in window)) { els.forEach(function (e) { e.classList.add("in"); }); return; }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
+      });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.06 });
+    els.forEach(function (e) { if (!e.classList.contains("in")) io.observe(e); });
+  }
+
+  function countUp() {
+    $$("#app [data-count]").forEach(function (el) {
+      var target = parseInt(el.getAttribute("data-count"), 10);
+      if (!target) return;
+      var t0 = null;
+      var step = function (ts) {
+        if (!t0) t0 = ts;
+        var k = Math.min(1, (ts - t0) / 900);
+        el.textContent = Math.round(target * (1 - Math.pow(1 - k, 3)));
+        if (k < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    });
   }
 
   function bindView() {
