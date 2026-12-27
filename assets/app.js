@@ -515,7 +515,7 @@
       '</div>';
     return '<div class="view"><p class="eyebrow">Drill</p>' +
       '<h1 class="title">' + t("practiceTitle") + '</h1>' +
-      '<p class="lede">' + t("practiceSub") + ' A standard opens its whole bank; the timed drill on the <a class="inline-link" href="#/timed">timed drill page</a> takes any number of questions against a clock.</p>' +
+      '<p class="lede">' + t("practiceSub") + ' A standard opens its whole bank of questions. For a paper cut to size against a clock, use the <a class="inline-link" href="#/timed">timed drill</a>.</p>' +
       '<div class="section">' + acts + '</div>' +
       '<div class="section"><div class="section-head"><div><h2>One standard at a time</h2></div><p>Instant feedback on every answer, and the whole bank for that standard.</p></div>' +
       '<div class="stds">' + cards + '</div></div></div>';

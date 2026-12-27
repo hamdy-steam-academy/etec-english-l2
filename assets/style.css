@@ -982,3 +982,8 @@ html[dir="rtl"] .lcard-w,html[dir="rtl"] .score-ring .val{direction:ltr;unicode-
 .hero-svg .opt-mini{animation:floatY 5s ease-in-out infinite}
 .hero-svg .timer-ring{animation:floatY 6s ease-in-out infinite}
 .hero-svg .chip-f{animation:floatY 7s ease-in-out infinite}
+
+/* keep activities and diagrams to a readable width */
+.act-wrap{max-width:660px;margin-inline:auto}
+.diag{max-width:820px;margin-inline:auto}
+.flash{height:250px}

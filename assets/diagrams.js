@@ -35,7 +35,7 @@
       '<g data-seg="2" class="wheel-seg"><rect x="140" y="164" width="112" height="30" rx="9" fill="#f7efdc"/><text x="152" y="183" font-size="11.5" font-weight="700" fill="#7a5c1d">Writing</text></g>' +
       '<g data-seg="3" class="wheel-seg"><rect x="140" y="46" width="112" height="30" rx="9" fill="#f7efdc"/><text x="152" y="65" font-size="11.5" font-weight="700" fill="#7a5c1d">Reading</text></g>' +
       "</g>" +
-      t(360, 220, "receptive on the left, productive on the right", 9.5, "#9aa39e", "middle")
+      t(360, 220, "receptive above, productive below", 9.5, "#9aa39e", "middle")
     ) + '<p class="diag-note" id="skillsNote">Tap a skill to see what the exam asks of it.</p></div>';
   }
 
