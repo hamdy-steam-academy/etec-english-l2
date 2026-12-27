@@ -645,3 +645,25 @@ html[dir="rtl"] .lcard-w,html[dir="rtl"] .score-ring .val{direction:ltr;unicode-
   .g-hero-code{font-size:74px;inset-block-start:-10px}
   .g-hero .g-title{max-width:none}
 }
+
+/* licence band */
+.licence .lic-inner{
+  display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);gap:34px;
+  background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:30px 32px;box-shadow:var(--shadow);
+}
+.lic-copy h2{font-size:clamp(19px,2.2vw,25px);margin-bottom:12px;letter-spacing:-.02em}
+.lic-copy p{font-size:15px;color:var(--ink-2);line-height:1.62;max-width:62ch}
+.lic-chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.lic-chips span{font-size:12px;letter-spacing:.02em;color:var(--accent-ink);background:var(--accent-soft);border:1px solid var(--accent-line);border-radius:999px;padding:5px 12px}
+.lic-levels{border-inline-start:1px solid var(--line);padding-inline-start:26px;display:flex;flex-direction:column;gap:9px}
+.lic-levels>b{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.lvl{display:flex;gap:11px;align-items:center}
+.lvl>span{width:24px;height:24px;border-radius:8px;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:11.5px;font-weight:700;flex:0 0 auto}
+.lvl div b{display:block;font-size:14px}
+.lvl div small{font-size:11.5px;color:var(--muted)}
+.lic-note{font-size:11.5px!important;color:var(--muted)!important;line-height:1.5!important;margin-top:4px}
+.lic-link{font-size:12.5px;color:var(--accent);text-decoration:underline;text-underline-offset:2px}
+@media (max-width:900px){
+  .licence .lic-inner{grid-template-columns:1fr;gap:22px;padding:24px 22px}
+  .lic-levels{border-inline-start:0;border-block-start:1px solid var(--line);padding-inline-start:0;padding-block-start:18px}
+}

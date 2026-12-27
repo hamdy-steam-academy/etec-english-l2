@@ -325,6 +325,23 @@
       '" transform="rotate(-90 16 16)"/></svg><i>' + pc + '</i></span>';
   }
 
+  function licenceBand() {
+    return '<section class="section licence rv"><div class="lic-inner">' +
+      '<div class="lic-copy"><p class="eyebrow">' + L("The paper this trains for", "الورقة التي يدرّب عليها") + '</p>' +
+      '<h2>' + L("ETEC Professional Licence · English specialization · Level 2", "الرخصة المهنية · تخصص اللغة الإنجليزية · المستوى الثاني") + '</h2>' +
+      '<p>' + L("One exam, not general English teaching: the specialized paper for intermediate and secondary English teachers. Everything here follows its own shape — the eleven standards, their exact weights, 88 four-option questions in 120 minutes, and the 50% pass mark.",
+        "اختبار واحد لا تدريس إنجليزي عام: الورقة التخصصية لمعلمي اللغة الإنجليزية في المرحلتين المتوسطة والثانوية. كل شيء هنا يتبع شكلها: المعايير الأحد عشر بأوزانها، و٨٨ سؤالًا بأربعة خيارات في ١٢٠ دقيقة، ودرجة النجاح ٥٠٪.") + '</p>' +
+      '<div class="lic-chips"><span>' + L("88 questions", "٨٨ سؤالًا") + '</span><span>' + L("120 minutes", "١٢٠ دقيقة") + '</span><span>' + L("50% pass", "النجاح ٥٠٪") + '</span><span>' + L("11 standards", "١١ معيارًا") + '</span></div>' +
+      '</div>' +
+      '<div class="lic-levels"><b>' + L("The three licence ranks", "رتب الرخصة الثلاث") + '</b>' +
+      '<div class="lvl"><span>1</span><div><b>' + L("Practitioner", "ممارس") + '</b><small>' + L("the first rank", "الرتبة الأولى") + '</small></div></div>' +
+      '<div class="lvl"><span>2</span><div><b>' + L("Advanced", "متقدم") + '</b><small>' + L("upgrade after meeting the conditions", "ترقية بعد استيفاء الشروط") + '</small></div></div>' +
+      '<div class="lvl"><span>3</span><div><b>' + L("Expert", "خبير") + '</b><small>' + L("the highest rank", "أعلى رتبة") + '</small></div></div>' +
+      '<p class="lic-note">' + L("ETEC sets the cut score for each rank, and the rank is decided on both the general educational test and this specialized paper, together with experience. A score here is a readiness check for the specialized paper, not a licence rank.", "الهيئة تحدد درجة القطع لكل رتبة، وتُحدَّد الرتبة على أساس الاختبار التربوي العام وهذا الاختبار التخصصي مع الخبرة. فالدرجة هنا مؤشر جاهزية للورقة التخصصية، وليست رتبة رخصة.") + '</p>' +
+      '<a class="lic-link" href="https://etec.gov.sa/ar/individual" target="_blank" rel="noopener">' + L("ETEC licence services", "خدمات الرخصة في هيئة تقويم التعليم") + ' ↗</a>' +
+      '</div></div></section>';
+  }
+
   function viewHome() {
     var p = loadP();
     var totalQ = QB.length;
@@ -384,6 +401,7 @@
       donutChart() + '<div class="legend-dark">' + legend + '</div></div>' +
       '</div></section>' +
 
+      licenceBand() +
       '<section class="section rv"><div class="section-head"><div><p class="eyebrow">' + L("The route", "المسار") + '</p>' +
       '<h2>' + L("Four moves, in this order", "أربع خطوات بهذا الترتيب") + '</h2></div>' +
       '<p>' + L("Diagnose first, then study what is weak, then drill, then rehearse the whole paper.", "شخّص أولًا، ثم ذاكر ما هو ضعيف، ثم تدرّب، ثم حاكِ الورقة كاملة.") + '</p></div>' +
@@ -779,6 +797,7 @@
       '<div class="result-stats">' +
       '<div><b>' + a.correct + "/" + a.total + '</b><span>' + t("score") + '</span></div>' +
       '<div><b>' + pc + '%</b><span>' + t("passMark") + ' 50%</span></div>' +
+      '<div><b>' + L("Specialized", "تخصصي") + '</b><span>' + L("paper type", "نوع الورقة") + '</span></div>' +
       '<div><b>' + mins + ":" + (secs < 10 ? "0" : "") + secs + '</b><span>' + t("timeUsed") + '</span></div>' +
       '</div></div></div></div>' +
       '<div class="section"><div class="section-head"><h2>' + t("breakdown") + '</h2></div>' +
