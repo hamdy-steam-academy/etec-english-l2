@@ -4,7 +4,6 @@ window.GUIDES = window.GUIDES || {};
 window.GUIDES["6.9.10"] = {
   code: "6.9.10",
   lead: "The linguistics standard is precise and technical, and the items are usually one-step identifications: name the place of articulation, the word-formation process, the relation between two words, the speech act. Learn the labels with one clean example each and these become easy marks.",
-  arLead: "اللسانيات: أسئلة تعريفية دقيقة (مخرج الصوت، عملية تكوين الكلمة، العلاقة الدلالية، فعل الكلام). لكل مصطلح مثال واحد واضح.",
   sections: [
     {
       h: "Phonetics: how English sounds are made",
@@ -13,7 +12,6 @@ window.GUIDES["6.9.10"] = {
         "So /t/ is a voiceless alveolar plosive; /d/ the voiced counterpart; /ʃ/ a voiceless post-alveolar fricative; /tʃ/ a voiceless post-alveolar affricate. Voicing is the only difference between pairs like /p/-/b/, /t/-/d/, /k/-/g/, /s/-/z/, /f/-/v/.",
         "Vowels are described by tongue height (close to open), tongue backness (front to back) and lip rounding, plus length. English has short and long monophthongs (/ɪ/ vs /iː/, /ʊ/ vs /uː/, /æ/ vs /ɑː/) and eight diphthongs, which glide from one quality to another (/eɪ/, /aɪ/, /ɔɪ/, /aʊ/, /əʊ/, /ɪə/, /eə/, /ʊə/). The schwa /ə/ is the unstressed vowel of English and the most frequent sound in the language."
       ],
-      ar: "الصوامت: جهر + مخرج + طريقة. الصوائت: ارتفاع اللسان، أمامية/خلفية، تدوير الشفتين، الطول. الـ schwa هو صوت المقطع غير المنبور.",
       table: {
         head: ["Sound", "Voicing", "Place", "Manner"],
         rows: [
@@ -37,7 +35,6 @@ window.GUIDES["6.9.10"] = {
         "Stress and intonation carry meaning. Word stress can distinguish noun from verb ('record / re'cord, 'present / pre'sent) and misplaced stress is a major intelligibility problem. Sentence stress falls on the content words that carry new information. Intonation signals attitude and function: a falling contour typically marks a statement or a completed wh-question, a rising contour a yes/no question or uncertainty.",
         "Connected speech changes the sound shape of words: elision (dropping a sound: 'next day' → /neks deɪ/), assimilation (a sound becomes more like its neighbour: 'ten bikes' → /tem baɪks/), liaison/linking ('an apple' → /ənæpl/) and weak forms (function words reduce to schwa: 'and' → /ən/, 'to' → /tə/)."
       ],
-      ar: "الفونيم يغيّر المعنى (أزواج دقيقة)، والألوفون لا. المقطع: بداية + نواة + نهاية. النبر يفرّق بين الاسم والفعل، والتنغيم يحدد نوع السؤال.",
       example: {
         q: "'Ship' and 'sheep' differ in one phoneme. The pair demonstrates:",
         a: "A minimal pair, which establishes /ɪ/ and /iː/ as separate phonemes",
@@ -51,7 +48,6 @@ window.GUIDES["6.9.10"] = {
         "Inflectional morphology changes grammatical form without changing word class: plural -s, possessive -'s, third person -s, past -ed, comparative -er, superlative -est. English has only eight inflectional suffixes. Derivational morphology creates new words, often changing class: teach → teacher, happy → unhappy, nation → nationalise. Derivational affixes are selective and can stack; inflectional ones are regular and come last.",
         "Word formation processes: compounding (blackboard, textbook), derivation (un+happy), conversion or zero derivation (a 'run' from the verb; 'to email'), blending (smog, brunch), clipping (ad, exam, gym), acronym (NASA, scuba), initialism (BBC, UN), back-formation (edit from editor, burgle from burglar), borrowing (algebra, coffee), coinage (google, hoover) and reduplication (ping-pong, flip-flop)."
       ],
-      ar: "المورفيم: أصغر وحدة معنى. صرفي إعرابي (لا يغيّر النوع) واشتقاقي (ينشئ كلمة/نوعًا جديدًا). عمليات: تركيب، اشتقاق، تحويل، دمج، اقتطاع، اختصار.",
       list: [
         "Inflectional: -s, -'s, -s (3rd person), -ed, -ing, -er, -est, -en.",
         "Derivational: un-, re-, -ness, -ment, -ise, -able.",
@@ -66,7 +62,6 @@ window.GUIDES["6.9.10"] = {
         "Clause types by function: declarative (statement), interrogative (question), imperative (command), exclamative (what a ...). English is an SVO language; word order carries grammatical meaning, which is why inversion matters in questions, conditionals and after negative adverbials ('Never have I seen ...').",
         "Tense is time reference (present/past); aspect is how the action is viewed (simple, progressive, perfect). Voice is active or passive. Agreement links subject and verb in person and number. Finiteness distinguishes a main clause verb from a non-finite form (infinitive, participle, gerund)."
       ],
-      ar: "العبارة لها رأس (اسمية، فعلية، حرف جر). الجملة البسيطة/المركبة/المعقدة. الإنجليزية SVO، وترتيب الكلمات يحمل المعنى النحوي.",
       example: {
         q: "In 'the letter that arrived yesterday was from Cairo', the clause 'that arrived yesterday' is:",
         a: "A relative (adjective) clause modifying 'the letter'",
@@ -80,7 +75,6 @@ window.GUIDES["6.9.10"] = {
         "Hyponymy is inclusion (rose is a hyponym of flower; flower is the superordinate). Meronymy is part-whole (wheel is a meronym of car). Polysemy is one word with related senses ('head' of a person, of a company); homonymy is unrelated words that look or sound the same (bank of a river / bank for money; homographs share spelling, homophones share sound: sea/see).",
         "Meaning relations between sentences: entailment (if A is true, B must be true: 'She is a widow' entails 'She was married'), presupposition (a background assumption: 'Have you stopped smoking?' presupposes you smoked), contradiction, and ambiguity, which may be lexical (one word, two senses) or structural ('old men and women'). Denotation is the core meaning; connotation is the association (cheap vs inexpensive)."
       ],
-      ar: "التضاد ثلاثة أنواع: متدرج، تكميلي، علائقي. الاشتمال (hyponymy) والجزئية (meronymy). التعدد الدلالي مرتبط، والجناس غير مرتبط.",
       example: {
         q: "The relation between 'buy' and 'sell' is best described as:",
         a: "Relational (converse) antonymy",
@@ -94,7 +88,6 @@ window.GUIDES["6.9.10"] = {
         "Grice's cooperative principle has four maxims: quantity (say enough, not too much), quality (be truthful), relation (be relevant) and manner (be clear, brief, orderly). Flouting a maxim produces implicature: 'Some students passed' implicates that not all did.",
         "Politeness theory (Brown and Levinson) distinguishes positive face (the wish to be liked and approved) and negative face (the wish not to be imposed on). Requests that threaten negative face are softened with hedges, indirect forms and apologies: 'Could you possibly ...?' Deixis is meaning that depends on context: person (I, you), place (here, there), time (now, tomorrow). Register is the level of formality suited to the situation."
       ],
-      ar: "أفعال الكلام: لفظي، إنجازي، أثري. مبادئ غرايس الأربعة تُخترق فينتج المعنى الضمني. التأدب: وجه إيجابي وسلبي. الـ deixis يعتمد على السياق.",
       list: [
         "Direct vs indirect speech acts.",
         "Implicature from flouting a maxim.",
@@ -128,7 +121,6 @@ window.GUIDES["6.9.10"] = {
 window.GUIDES["6.9.11"] = {
   code: "6.9.11",
   lead: "The largest single standard after 6.9.1: about fourteen questions on English language knowledge and usage. These items are the most objective on the paper. They reward precise grammar, collocation and punctuation knowledge, and they punish translation habits from Arabic.",
-  arLead: "أكبر معيار منفرد بعد ٦.٩.١ (١٤٪): معرفة اللغة واستخدامها. أسئلة موضوعية تحتاج دقة في القواعد والتلازمات وعلامات الترقيم، وتنبّه لعادات الترجمة من العربية.",
   sections: [
     {
       h: "Tense and aspect: the system, not a list",
@@ -137,7 +129,6 @@ window.GUIDES["6.9.11"] = {
         "Three rules decide most items. Stative verbs (know, believe, own, seem, contain) normally resist the progressive: 'I am knowing' is wrong. Time markers select aspect: 'yesterday, last week, in 2019' with simple past; 'since, for, already, yet, ever, so far' with present perfect; 'at the moment, currently' with progressive. In narratives, past perfect marks the earlier of two past events; past progressive sets a scene that a simple past action interrupts.",
         "Future forms carry different meanings: 'will' for decisions and predictions, 'going to' for plans and evidence-based predictions, present continuous for fixed arrangements, present simple for timetables, 'will be doing' for an activity in progress at a future time, 'will have done' for completion by a future point."
       ],
-      ar: "الزمن + الجهة. أفعال الحالة لا تُستخدم في المستمر. أدوات الزمن تحدد الجهة. المستقبل: will للقرار، going to للخطة، المضارع المستمر للترتيب المؤكد.",
       table: {
         head: ["Form", "Core meaning", "Typical marker"],
         rows: [
@@ -163,7 +154,6 @@ window.GUIDES["6.9.11"] = {
         "Modals express ability (can, could), permission (may, can, could), obligation (must, have to, should, ought to), prohibition (mustn't, can't), absence of obligation (don't have to, needn't) and deduction (must, may, might, can't). Two traps recur: 'mustn't' is prohibition while 'don't have to' is no obligation, and 'must' for deduction is the opposite of 'can't' ('He must be tired' / 'He can't be tired'). Past forms: 'could' (general ability), 'was able to' (one achieved occasion), 'should have done' (criticism of a past action), 'might have done' (past possibility), 'must have done' (past deduction).",
         "Conditionals: zero (if + present, present: general truth), first (if + present, will: real future), second (if + past, would: unreal present), third (if + had done, would have done: unreal past), mixed (if + had done, would: past cause, present result). Alternatives: unless, provided that, as long as, in case, otherwise. Wishes and regrets: 'wish + past' (present regret), 'wish + had done' (past regret), 'if only', 'would rather', 'it's time we left'."
       ],
-      ar: "mustn't منع، don't have to عدم إلزام. must استنتاج، can't استنتاج نفي. الشرط الثالث: had done / would have done.",
       example: {
         q: "You ___ bring your own dictionary; the exam room provides one.",
         a: "don't have to",
@@ -177,7 +167,6 @@ window.GUIDES["6.9.11"] = {
         "Countability causes most Arabic-speaker errors: 'information, advice, furniture, homework, research, equipment, news' are uncountable, so 'an information' and 'informations' are wrong; 'a piece of information' is right. Some nouns change meaning with countability: 'paper' (material) / 'a paper' (a newspaper or article); 'experience' / 'an experience'.",
         "Agreement: a singular subject takes a singular verb, but watch collective nouns ('the team is/are' both occur, with British English preferring 'are' for members acting individually), 'each/every/either/neither' (singular), 'none of' (singular or plural), and expressions like 'the number of students is' vs 'a number of students are'."
       ],
-      ar: "a أول ذكر، the للتعريف، ولا أداة للجمع العام وغير المعدود. معلومات/نصائح/أثاث غير معدودة. انتبه للفاعل المفرد والجمع.",
       list: [
         "Uncountable: information, advice, furniture, homework, research, equipment, news, luggage.",
         "Generic plural: no article.",
@@ -192,7 +181,6 @@ window.GUIDES["6.9.11"] = {
         "Reported speech backshifts tense when the reporting verb is past ('I am tired' → 'She said she was tired'), shifts pronouns and time markers ('today' → 'that day'), and changes questions to statement order ('Where do you live?' → 'She asked where I lived'). No backshift is needed for general truths or when the reporting verb is present.",
         "Passive: be + past participle, used when the agent is unknown, unimportant, obvious, or when the object is the topic. It also raises register and appears heavily in academic writing. Participles condense clauses: 'Having finished the test, she left' (perfect participle), 'Written in 1920, the novel ...' (past participle), 'The man standing there ...' (present participle)."
       ],
-      ar: "الوصل التعريفي بلا فواصل، وغير التعريفي بفواصل. الكلام المنقول يتراجع زمنيًا ويغيّر الضمائر والزمن. المبني للمجهول عندما يكون الفاعل مجهولًا أو غير مهم.",
       example: {
         q: "She asked me where I ___ from.",
         a: "came",
@@ -205,7 +193,6 @@ window.GUIDES["6.9.11"] = {
         "Some verbs take a gerund (enjoy, avoid, suggest, mind, look forward to, be used to), some take an infinitive (want, decide, hope, manage, afford, refuse), some take either with a change of meaning (remember, forget, stop, try, go on). Prepositions are always followed by a gerund: 'interested in learning', 'good at writing'.",
         "Phrasal verbs may be intransitive ('turn up'), transitive and inseparable ('look after the child'), or transitive and separable ('turn the light off' / 'turn off the light'; with a pronoun it must be separated: 'turn it off'). Meaning is often idiomatic and must be learned as a unit with its register: 'put off' (postpone, neutral), 'procrastinate' (formal)."
       ],
-      ar: "أفعال تأخذ gerund وأخرى infinitive، وبعضها يتغير معناه. حرف الجر يليه gerund. الأفعال المركبة قد تكون منفصلة أو غير منفصلة.",
       list: [
         "Gerund: enjoy, avoid, mind, suggest, keep, look forward to.",
         "Infinitive: want, decide, manage, afford, refuse, hope.",
@@ -220,7 +207,6 @@ window.GUIDES["6.9.11"] = {
         "Register is the fit between language and situation: 'kids' vs 'children' vs 'minors'; 'get' vs 'obtain'; 'a lot of' vs 'considerable'. Academic writing prefers nominalisation ('the implementation of the policy' rather than 'they implemented the policy'), hedging ('may suggest', 'tends to'), and impersonal structures.",
         "Connotation differs from denotation: 'cheap' is negative, 'inexpensive' neutral, 'affordable' positive. False friends and translation traps from Arabic include 'I am agree' (agree is a verb), 'discuss about' (discuss takes no preposition), 'explain me' (explain to me), 'depend of' (depend on), 'married with' (married to), and 'I have 20 years' (I am 20 years old)."
       ],
-      ar: "التلازم اللفظي: make a decision، heavy rain. السجل: مفردات تناسب الموقف. أخطاء شائعة: discuss about، explain me، depend of، married with.",
       table: {
         head: ["Wrong", "Right"],
         rows: [
@@ -242,7 +228,6 @@ window.GUIDES["6.9.11"] = {
         "Avoid the comma splice ('The lesson ended, the learners left') and the run-on. Use a full stop, a semicolon, or a conjunction. Keep parallel structure in lists and comparisons ('reading, writing and speaking', not 'reading, writing and to speak').",
         "Common spelling issues for teachers: 'accommodation' (double c, double m), 'necessary' (one c, double s), 'receive' (ei after c), 'separate', 'definitely', 'occurrence', 'embarrass', 'committee', 'pronunciation' (from pronounce but no 'o' in the middle), 'grammar' (no 'e'), 'environment'. British and American spelling differ systematically: -ise/-ize, -our/-or, -re/-er, -ll-/-l-."
       ],
-      ar: "الفاصلة والمنقوطة والنقطتان. لا تصل جملتين مستقلتين بفاصلة فقط. its ملكية و it's اختصار. انتبه لإملاء: accommodation، necessary، pronunciation.",
       example: {
         q: "Which sentence is punctuated correctly?",
         a: "The lesson ended; the learners left quickly.",
