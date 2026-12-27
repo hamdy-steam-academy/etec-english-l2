@@ -53,7 +53,7 @@
       stdTitle: "The eleven standards",
       stdSub: "Pick any standard to drill it on its own.",
       qs: "questions",
-      modesEyebrow: "Three ways in", modesTitle: "Choose how you train",
+      modesEyebrow: "Four ways in", modesTitle: "Choose how you train",
       modeDiagTag: "Diagnose", modeDiagTitle: "40-question diagnostic",
       modeDiagDesc: "A short paper sampled across all eleven standards. Finish it and see your accuracy standard by standard, so you know where to spend the next hour.",
       modePracticeTag: "Drill", modePracticeTitle: "Practice by standard",
@@ -111,7 +111,7 @@
       stdTitle: "المعايير الأحد عشر",
       stdSub: "اختر أي معيار لتتدرب عليه وحده.",
       qs: "سؤالًا",
-      modesEyebrow: "ثلاثة مداخل", modesTitle: "اختر طريقة التدريب",
+      modesEyebrow: "أربعة مداخل", modesTitle: "اختر طريقة التدريب",
       modeDiagTag: "تشخيص", modeDiagTitle: "اختبار تشخيصي من ٤٠ سؤالًا",
       modeDiagDesc: "ورقة قصيرة موزعة على المعايير الأحد عشر. أنهها لترى دقتك معيارًا بمعيار، فتعرف أين تصرف الساعة القادمة.",
       modePracticeTag: "تدريب", modePracticeTitle: "التدريب حسب المعيار",
@@ -155,8 +155,12 @@
     }
   };
 
+  var T2 = {
+    en: { navLearn: "Learn", navPlan: "Study plan", learnTitle: "The eleven standards, taught", planTitle: "Your 21-day plan" },
+    ar: { navLearn: "الشرح", navPlan: "خطة المذاكرة", learnTitle: "المعايير الأحد عشر مشروحة", planTitle: "خطتك في ٢١ يومًا" }
+  };
   var lang = "en";
-  function t(k) { return (T[lang] && T[lang][k]) || T.en[k] || k; }
+  function t(k) { return (T[lang] && T[lang][k]) || (T2[lang] && T2[lang][k]) || T.en[k] || T2.en[k] || k; }
   function isAr() { return lang === "ar"; }
   function L(en, ar) { return isAr() ? ar : en; }
   function esc(s) {
@@ -182,13 +186,14 @@
   /* ---------- storage ---------- */
   var PKEY = "etec.progress.v1", SKEY = "etec.session.v1", LKEY = "etec.lang.v1";
 
-  function blank() { return { attempts: [], wrong: {}, practice: {} }; }
+  function blank() { return { attempts: [], wrong: {}, practice: {}, guides: {}, plan: {} }; }
   function loadP() {
     try {
       var raw = localStorage.getItem(PKEY);
       if (!raw) return blank();
       var o = JSON.parse(raw);
       o.attempts = o.attempts || []; o.wrong = o.wrong || {}; o.practice = o.practice || {};
+      o.guides = o.guides || {}; o.plan = o.plan || {};
       return o;
     } catch (e) { return blank(); }
   }
@@ -259,7 +264,7 @@
     });
   }
   function setActiveNav(name) {
-    var map = { home: "home", diagnostic: "diagnostic", practice: "practice", mock: "mock", review: "review", progress: "progress" };
+    var map = { home: "home", diagnostic: "diagnostic", practice: "practice", mock: "mock", review: "review", progress: "progress", learn: "learn", plan: "plan" };
     var key = map[name] || "";
     $$("#nav a").forEach(function (a) {
       a.classList.toggle("active", a.getAttribute("data-route") === key);
@@ -331,6 +336,8 @@
       '<section class="section">' +
       '<div class="section-head"><div><p class="eyebrow">' + t("modesEyebrow") + '</p><h2>' + t("modesTitle") + '</h2></div>' + lastLine + '</div>' +
       '<div class="modes">' +
+      '<a class="mode lead-mode" href="#/learn"><span class="mode-tag">' + L("Study", "الشرح") + '</span><h3>' + L("Learn the eleven standards", "تعلّم المعايير الأحد عشر") + '</h3><p>' + L("A full teaching guide for each standard: the concepts, worked examples, the traps the exam sets, and a term list. Read the guide, then drill it the same day.", "دليل تعليمي كامل لكل معيار: المفاهيم، أمثلة محلولة، المصائد التي يضعها الاختبار، وقائمة مصطلحات. اقرأ ثم تدرّب في اليوم نفسه.") + '</p>' +
+      '<div class="mode-meta"><span>11 ' + L("guides", "دليلًا") + '</span><span>' + L("Exam-focused", "موجّه للاختبار") + '</span></div></a>' +
       '<a class="mode" href="#/diagnostic"><span class="mode-tag">' + t("modeDiagTag") + '</span><h3>' + t("modeDiagTitle") + '</h3><p>' + t("modeDiagDesc") + '</p>' +
       '<div class="mode-meta"><span>40 ' + t("factQ") + '</span><span>' + t("modeTime40") + '</span></div></a>' +
       '<a class="mode" href="#/practice"><span class="mode-tag">' + t("modePracticeTag") + '</span><h3>' + t("modePracticeTitle") + '</h3><p>' + t("modePracticeDesc") + '</p>' +
@@ -359,11 +366,13 @@
       var pr = p.practice[s.code] || { seen: [], correct: 0 };
       var seen = pr.seen ? pr.seen.length : 0;
       var accTxt = seen ? pct(pr.correct || 0, seen) + "%" : "—";
-      return '<button class="std" data-std="' + s.code + '" type="button">' +
+      return '<div class="std-wrap">' +
+        '<button class="std" data-std="' + s.code + '" type="button">' +
         '<span class="std-top"><span class="std-code">' + s.code + '</span>' +
         '<span class="std-count">' + n + " " + t("qs") + '</span></span>' +
         '<h4>' + esc(L(s.en, s.ar)) + '</h4>' +
-        '<small>' + L("Seen", "شوهد") + ": " + seen + " · " + t("acc") + ": " + accTxt + '</small></button>';
+        '<small>' + L("Seen", "شوهد") + ": " + seen + " · " + t("acc") + ": " + accTxt + '</small></button>' +
+        '<a class="std-link" href="#/learn/' + s.code + '">' + L("Read the guide", "اقرأ الدليل") + ' →</a></div>';
     }).join("");
     return '<div class="view"><p class="eyebrow">' + t("modePracticeTag") + '</p>' +
       '<h1 class="title">' + t("practiceTitle") + '</h1>' +
@@ -470,6 +479,7 @@
         '<b class="verdict ' + (ok ? "ok" : "no") + '">' + (ok ? t("correct") : t("incorrect") + " · " + t("correctAnswer") + " " + "ABCD"[q.a]) + '</b>' +
         esc(q.e) +
         (isAr() && q.ar ? '<span class="ar">' + esc(q.ar) + '</span>' : "") +
+        '<a class="g-link" href="#/learn/' + q.s + '">' + L("Read the guide for this standard", "اقرأ دليل هذا المعيار") + ' →</a>' +
         '</div>';
     }
 
@@ -675,6 +685,18 @@
       '</tr></thead><tbody>' + rows + '</tbody></table></div>';
   }
 
+  function weakGuides(perStd) {
+    var weak = STD.filter(function (s) {
+      var d = perStd[s.code];
+      return d && pct(d.c, d.t) < 75;
+    }).slice(0, 4);
+    if (!weak.length) return "";
+    return '<div class="weak-guides"><b>' + L("Study what you missed", "ذاكر ما أخطأت فيه") + '</b>' +
+      '<div class="row">' + weak.map(function (s) {
+        return '<a class="gchip" href="#/learn/' + s.code + '"><span>' + s.code + '</span>' + esc(L(s.en, s.ar).split(",")[0]) + ' →</a>';
+      }).join("") + '</div></div>';
+  }
+
   function viewResults(id) {
     var p = loadP();
     var a = null;
@@ -699,7 +721,8 @@
       '<div><b>' + mins + ":" + (secs < 10 ? "0" : "") + secs + '</b><span>' + t("timeUsed") + '</span></div>' +
       '</div></div></div></div>' +
       '<div class="section"><div class="section-head"><h2>' + t("breakdown") + '</h2></div>' +
-      '<div class="card pad">' + breakdownTable(a.perStd || {}) + '</div></div>' +
+      '<div class="card pad">' + breakdownTable(a.perStd || {}) + '</div>' +
+      weakGuides(a.perStd || {}) + '</div>' +
       '<div class="row" style="margin-top:24px">' +
       '<a class="btn" href="#/review">' + t("reviewMistakes") + '</a>' +
       '<a class="btn ghost" href="#/' + (a.type === "mock" ? "mock" : a.type === "diag" ? "diagnostic" : "practice") + '">' + t("retry") + '</a>' +
@@ -799,6 +822,7 @@
       '<div><b>' + (best == null ? "—" : best + "%") + '</b><span>' + t("bestMock") + '</span></div>' +
       '<div><b>' + (weak ? weak.code : "—") + '</b><span>' + t("weakest") + '</span></div>' +
       '<div><b>' + answeredQ + '</b><span>' + t("questionsDone") + '</span></div>' +
+      '<div><b>' + Object.keys(p.guides || {}).length + '/11</b><span>' + L("guides read", "دليلًا مقروءًا") + '</span></div>' +
       '</div></div></div>' +
       '<div class="section"><div class="section-head"><h2>' + t("perStd") + '</h2></div>' +
       '<div class="card pad"><div class="tablewrap"><table class="breakdown"><thead><tr><th>' + t("standard") + '</th><th>' + t("correctN") + '</th><th></th><th>' + t("acc") + '</th></tr></thead><tbody>' + rows + '</tbody></table></div></div></div>' +
@@ -834,6 +858,140 @@
       '</div>';
   }
 
+
+  /* ---------- learn: guides, plan ---------- */
+  function guideRead() { var p = loadP(); return p.guides || {}; }
+  function markGuide(code) {
+    var p = loadP(); p.guides = p.guides || {};
+    if (!p.guides[code]) { p.guides[code] = Date.now(); saveP(p); }
+  }
+
+  function viewLearn() {
+    var read = guideRead();
+    var total = STD.length, done = 0;
+    var cards = STD.map(function (s) {
+      var g = (window.GUIDES || {})[s.code];
+      var isRead = !!read[s.code];
+      if (isRead) done++;
+      var n = questionsFor(s.code).length;
+      var sum = g ? (isAr() && g.arLead ? g.arLead : g.lead) : "";
+      return '<a class="lcard' + (isRead ? " read" : "") + '" href="#/learn/' + s.code + '">' +
+        '<span class="lcard-top"><span class="std-code">' + s.code + '</span>' +
+        '<span class="lcard-w">' + s.w + '%</span></span>' +
+        '<h3>' + esc(L(s.en, s.ar)) + '</h3>' +
+        '<p>' + esc(sum) + '</p>' +
+        '<span class="lcard-foot">' + (g ? g.sections.length + " " + L("sections", "أقسام") + " · " : "") +
+        n + " " + t("qs") + " · " + (isRead ? "✓ " + L("read", "تمت القراءة") : L("not read yet", "لم تُقرأ بعد")) + '</span></a>';
+    }).join("");
+    var pctRead = pct(done, total);
+    return '<div class="view"><p class="eyebrow">' + t("navLearn") + '</p>' +
+      '<h1 class="title">' + t("learnTitle") + '</h1>' +
+      '<p class="lede">' + L("Every standard on the paper, taught in full: what it covers, how the exam tests it, worked examples, the traps, and the terms you must know. Each guide ends with a drill on that standard, so reading and practice happen the same day.",
+        "كل معيار في الورقة مشروح بالكامل: ماذا يغطي، وكيف يختبره الاختبار، وأمثلة محلولة، والمصائد، والمصطلحات التي يجب معرفتها. وينتهي كل دليل بتدريب على المعيار نفسه.") + '</p>' +
+      '<div class="section"><div class="card pad learn-meter"><div><b>' + done + " / " + total + '</b><span>' + L("guides read", "دليلًا مقروءًا") + '</span></div>' +
+      '<div class="meter"><i style="width:' + pctRead + '%"></i></div>' +
+      '<a class="btn ghost sm" href="#/plan">' + t("navPlan") + '</a></div></div>' +
+      '<div class="section"><div class="lcards">' + cards + '</div></div></div>';
+  }
+
+  function viewGuide(code) {
+    var s = STD_MAP[code], g = (window.GUIDES || {})[code];
+    if (!s) return viewLearn();
+    if (!g) return '<div class="view"><h1 class="title">' + esc(code) + '</h1><p class="lede">' + L("Guide coming soon.", "الدليل قريبًا.") + '</p></div>';
+    var read = guideRead();
+    var isRead = !!read[code];
+    var idx = STD.map(function (x) { return x.code; }).indexOf(code);
+    var prev = STD[idx - 1], next = STD[idx + 1];
+    var n = questionsFor(code).length;
+
+    var toc = g.sections.map(function (sec, i) {
+      return '<a href="#sec-' + (i + 1) + '" data-toc="' + (i + 1) + '">' + esc(sec.h) + '</a>';
+    }).join("");
+
+    var secs = g.sections.map(function (sec, i) {
+      var body = (sec.body || []).map(function (t1) { return '<p>' + esc(t1) + '</p>'; }).join("");
+      var list = sec.list ? '<ul class="g-list">' + sec.list.map(function (li) { return '<li>' + esc(li) + '</li>'; }).join("") + '</ul>' : "";
+      var table = sec.table ? '<div class="tablewrap"><table class="g-table"><thead><tr>' +
+        sec.table.head.map(function (h) { return '<th>' + esc(h) + '</th>'; }).join("") + '</tr></thead><tbody>' +
+        sec.table.rows.map(function (r) { return '<tr>' + r.map(function (c) { return '<td>' + esc(c) + '</td>'; }).join("") + '</tr>'; }).join("") +
+        '</tbody></table></div>' : "";
+      var ex = sec.example ? '<div class="g-example"><span class="g-ex-label">' + L("Exam-style example", "مثال على نمط الاختبار") + '</span>' +
+        '<p class="g-ex-q">' + esc(sec.example.q) + '</p>' +
+        '<p class="g-ex-a"><span class="g-tick">✓</span>' + esc(sec.example.a) + '</p>' +
+        '<p class="g-ex-why">' + esc(sec.example.why) + '</p></div>' : "";
+      var arNote = sec.ar ? '<p class="g-ar" dir="rtl">' + esc(sec.ar) + '</p>' : "";
+      return '<section class="g-sec" id="sec-' + (i + 1) + '"><h2><span class="g-num">' + (i + 1) + '</span>' + esc(sec.h) + '</h2>' +
+        body + list + table + ex + arNote + '</section>';
+    }).join("");
+
+    var traps = g.traps && g.traps.length ? '<section class="g-sec g-traps"><h2><span class="g-num">!</span>' + L("Traps the exam sets", "مصائد يضعها الاختبار") + '</h2>' +
+      '<ul class="g-list">' + g.traps.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join("") + '</ul></section>' : "";
+
+    var terms = g.terms && g.terms.length ? '<section class="g-sec g-terms"><h2><span class="g-num">≡</span>' + L("Terms you must know", "مصطلحات يجب معرفتها") + '</h2>' +
+      '<div class="terms">' + g.terms.map(function (x) {
+        return '<div class="term"><b>' + esc(x.t) + '</b><span>' + esc(x.d) + '</span></div>';
+      }).join("") + '</div></section>' : "";
+
+    return '<div class="g-progress"><i id="gBar"></i></div>' +
+      '<div class="view guide">' +
+      '<p class="eyebrow"><a href="#/learn">' + t("navLearn") + '</a> · ' + code + ' · ' + s.w + '% ' + L("of the paper", "من الورقة") + '</p>' +
+      '<h1 class="g-title">' + esc(L(s.en, s.ar)) + '</h1>' +
+      '<p class="lede">' + esc(isAr() && g.arLead ? g.arLead : g.lead) + '</p>' +
+      '<div class="g-meta"><span>' + g.sections.length + " " + L("sections", "أقسام") + '</span><span>' + n + " " + t("qs") + '</span>' +
+      '<span>' + (isRead ? "✓ " + L("read", "تمت القراءة") : L("not marked as read", "لم تُعلَّم كمقروءة")) + '</span>' +
+      '<button class="btn quiet sm" type="button" id="printGuide">' + L("Print", "طباعة") + '</button></div>' +
+      '<div class="g-layout"><aside class="g-toc"><b>' + L("Contents", "المحتويات") + '</b>' + toc +
+      '<a href="#/practice/' + code + '" class="g-toc-cta">' + t("startPractice") + '</a></aside>' +
+      '<article class="g-body">' + secs + traps + terms +
+      '<div class="g-cta"><div><b>' + L("Now drill this standard", "تدرّب على هذا المعيار الآن") + '</b>' +
+      '<span>' + n + " " + L("questions with an explanation for every answer.", "سؤالًا مع شرح لكل إجابة.") + '</span></div>' +
+      '<a class="btn" href="#/practice/' + code + '">' + t("startPractice") + '</a></div>' +
+      '<div class="g-nav">' + (prev ? '<a class="btn quiet sm" href="#/learn/' + prev.code + '">← ' + prev.code + '</a>' : '<span></span>') +
+      (next ? '<a class="btn quiet sm" href="#/learn/' + next.code + '">' + next.code + ' →</a>' : '<span></span>') + '</div>' +
+      '</article></div></div>';
+  }
+
+  function viewPlan() {
+    var P = window.PLAN || { phases: [] };
+    var p = loadP();
+    p.plan = p.plan || {};
+    var allDays = 0, doneDays = 0;
+    var phases = (P.phases || []).map(function (ph) {
+      var days = ph.days.map(function (d) {
+        var key = ph.id + "-" + d.d;
+        allDays++;
+        var done = !!p.plan[key];
+        if (done) doneDays++;
+        return '<div class="daycard' + (done ? " done" : "") + '">' +
+          '<div class="day-head"><span class="day-n">' + d.d + '</span>' +
+          '<div><b>' + esc(isAr() ? d.ar : d.title) + '</b></div>' +
+          '<button class="daycheck" type="button" data-day="' + key + '" aria-label="toggle">' + (done ? "✓" : "") + '</button></div>' +
+          '<ul class="day-tasks">' + d.tasks.map(function (tk) {
+            return '<li><a href="' + tk.href + '">' + esc(tk.label) + '</a></li>';
+          }).join("") + '</ul></div>';
+      }).join("");
+      return '<section class="phase"><div class="phase-head"><h2>' + esc(isAr() ? ph.ar : ph.title) + '</h2>' +
+        '<p>' + esc(isAr() ? ph.arNote : ph.note) + '</p></div><div class="days">' + days + '</div></section>';
+    }).join("");
+
+    var pb = P.playbook || { items: [] };
+    var pbHtml = (pb.items || []).map(function (it) {
+      return '<div class="pb-item"><h3>' + esc(isAr() ? it.ar : it.h) + '</h3>' +
+        '<p>' + esc(it.body) + '</p>' +
+        (it.bullets ? '<ul class="g-list">' + it.bullets.map(function (b) { return '<li>' + esc(b) + '</li>'; }).join("") + '</ul>' : "") + '</div>';
+    }).join("");
+
+    return '<div class="view"><p class="eyebrow">' + t("navPlan") + '</p>' +
+      '<h1 class="title">' + t("planTitle") + '</h1>' +
+      '<p class="lede">' + esc(isAr() ? P.arIntro : P.intro) + '</p>' +
+      '<div class="section"><div class="card pad learn-meter"><div><b>' + doneDays + " / " + allDays + '</b><span>' + L("days done", "يومًا مكتملًا") + '</span></div>' +
+      '<div class="meter"><i style="width:' + pct(doneDays, allDays) + '%"></i></div>' +
+      '<a class="btn ghost sm" href="#/learn">' + t("navLearn") + '</a></div></div>' +
+      phases +
+      '<section class="section playbook"><div class="section-head"><div><p class="eyebrow">' + L("Before the exam", "قبل الاختبار") + '</p><h2>' + esc(isAr() ? pb.arTitle : pb.title) + '</h2></div></div>' +
+      '<div class="pb-grid">' + pbHtml + '</div></section></div>';
+  }
+
   /* ---------- render ---------- */
   function render() {
     $$("dialog.sheet").forEach(function (d) { try { if (d.open) d.close(); d.remove(); } catch (e) {} });
@@ -858,6 +1016,11 @@
     else if (r.name === "summary") { app.innerHTML = viewSummary(); }
     else if (r.name === "review") { app.innerHTML = viewReview(); }
     else if (r.name === "progress") { app.innerHTML = viewProgress(); }
+    else if (r.name === "learn") {
+      if (r.param && STD_MAP[r.param]) app.innerHTML = viewGuide(r.param);
+      else app.innerHTML = viewLearn();
+    }
+    else if (r.name === "plan") { app.innerHTML = viewPlan(); }
     else { app.innerHTML = viewHome(); }
 
     // entrance animation for bars
@@ -898,6 +1061,32 @@
         startRun({ mode: "practice", type: "practice", ids: [b.getAttribute("data-drill")], std: null });
       });
     });
+    var printG = $("#printGuide");
+    if (printG) printG.addEventListener("click", function () { window.print(); });
+    $$("#app [data-day]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var p = loadP(); p.plan = p.plan || {};
+        var k = b.getAttribute("data-day");
+        if (p.plan[k]) delete p.plan[k]; else p.plan[k] = Date.now();
+        saveP(p); render();
+      });
+    });
+    var gb = $("#gBar");
+    if (gb) {
+      var art = $("#app .guide");
+      var onScroll = function () {
+        if (!art) return;
+        var top = art.getBoundingClientRect().top + window.scrollY - 80;
+        var h = art.offsetHeight;
+        var seen = Math.min(1, Math.max(0, (window.scrollY - top) / Math.max(1, h - 200)));
+        gb.style.width = Math.round(seen * 100) + "%";
+        if (seen > 0.85) markGuide(parse().param);
+      };
+      window.removeEventListener("scroll", window.__gScroll || function () {});
+      window.__gScroll = onScroll;
+      window.addEventListener("scroll", onScroll, { passive: true });
+      onScroll();
+    }
     var reset = $("#resetBtn");
     if (reset) reset.addEventListener("click", function () {
       if (document.querySelector("dialog.sheet[open]")) return;
