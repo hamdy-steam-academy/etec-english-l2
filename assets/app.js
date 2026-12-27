@@ -594,6 +594,7 @@
   }
 
   function confirmSubmit() {
+    if (document.querySelector("dialog.sheet[open]")) return;
     var dlg = document.createElement("dialog");
     dlg.className = "sheet";
     var un = run.qs.length - Object.keys(run.answers).length;
@@ -835,6 +836,7 @@
 
   /* ---------- render ---------- */
   function render() {
+    $$("dialog.sheet").forEach(function (d) { try { if (d.open) d.close(); d.remove(); } catch (e) {} });
     var r = parse();
     var app = $("#app");
     if (!(r.name === "practice" && r.param) && r.name !== "summary") {
@@ -898,6 +900,7 @@
     });
     var reset = $("#resetBtn");
     if (reset) reset.addEventListener("click", function () {
+      if (document.querySelector("dialog.sheet[open]")) return;
       var dlg = document.createElement("dialog");
       dlg.className = "sheet";
       dlg.innerHTML = '<div class="sheet-body"><h3>' + t("resetQ") + '</h3><p>' + t("resetBody") + '</p>' +
